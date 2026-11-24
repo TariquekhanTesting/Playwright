@@ -1,0 +1,12 @@
+{
+  "route": {
+    "departure": "Delhi",
+    "departureCode": "DEL",
+    "destination": "Mumbai",
+    "destinationCode": "BOM"
+  },
+  "dateScenarios": [
+    "today",
+    "tomorrow"
+  ]
+}
