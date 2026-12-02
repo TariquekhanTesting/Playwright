@@ -47,7 +47,7 @@ async closeOfferPopup() {
 }
 
 async open() {
-  await this.page.goto('https://www.agoda.com/en-in/?utm_source=chatgpt.com#flights', {
+  await this.page.goto('https://www.agoda.com/en-in/#flights', {
     waitUntil: 'domcontentloaded',
   });
 
