@@ -16,7 +16,7 @@ export default defineConfig({
   ],
 
   use: {
-    baseURL: 'https://www.agoda.com/en-in/?utm_source=chatgpt.com#flights',
+    baseURL: 'https://www.agoda.com/en-in/#flights',
 
     // Capture debugging evidence
     trace: 'retain-on-failure',
