@@ -1,6 +1,28 @@
-# AKQA – Flight Search Automation Sample
+# Playwright TypeScript – Multi-Domain Automation Framework
 
-Playwright + TypeScript sample for the AKQA Senior Quality Assurance Analyst (Automation) technical challenge.
+A reusable end-to-end test automation framework built using **Playwright and TypeScript**, designed to automate web applications across multiple business domains.
+
+Originally created as a technical assessment project, it has evolved into my personal automation framework, focusing on reusability, maintainability, and real-world business workflows.
+
+## Tech Stack
+- Playwright
+- TypeScript
+- Node.js
+- Page Object Model (POM)
+- Playwright HTML Reporter
+
+## Automation Coverage
+- **Travel & Airline:** Flight search, route validation, date selection, and search results.
+- **E-commerce:** Product search, product details, cart, and checkout workflows.
+- **Multiple Domains:** Designed to support additional applications and business workflows.
+
+## Framework Highlights
+- Page Object Model (POM).
+- Reusable page methods and utilities.
+- Playwright auto-waiting and web-first assertions.
+- Screenshots, videos, and traces for debugging.
+- HTML execution reports.
+- Scalable multi-domain architecture.
 
 ## Prerequisites
 - Node.js 20 or later recommended
@@ -27,6 +49,19 @@ Open the HTML report:
 ```bash
 npm run report
 ```
+
+## Roadmap
+- Expand automation coverage across multiple domains.
+- Add API automation.
+- Implement data-driven testing.
+- Add cross-browser execution.
+- Integrate Jenkins CI/CD.
+- Explore AI-assisted test automation.
+
+## About
+This is my personal QA automation framework, built to demonstrate practical experience in designing and maintaining reusable, scalable automation solutions.
+
+**Focus:** Playwright | TypeScript | JavaScript | Automation Testing | API Testing | CI/CD
 
 ## Scope
 The sample covers:
