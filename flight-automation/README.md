@@ -1,88 +1,64 @@
-# Playwright TypeScript – Multi-Domain Automation Framework
+Playwright TypeScript Automation Framework
 
-A reusable end-to-end test automation framework built using **Playwright and TypeScript**, designed to automate web applications across multiple business domains.
+An end-to-end test automation framework built with Playwright and TypeScript. It currently automates the flight search flow of a live travel site and is structured so that more applications and domains can be added.
 
-Originally created as a technical assessment project, it has evolved into my personal automation framework, focusing on reusability, maintainability, and real-world business workflows.
+It began as a technical assessment and is now my personal automation framework, where I focus on maintainable page objects and real business workflows.
 
-## Tech Stack
-- Playwright
-- TypeScript
-- Node.js
-- Page Object Model (POM)
-- Playwright HTML Reporter
+Tech Stack
+Playwright Test
+TypeScript
+Node.js
+Page Object Model (POM)
+Playwright HTML Reporter
+Current Coverage
 
-## Automation Coverage
-- **Travel & Airline:** Flight search, route validation, date selection, and search results.
-- **E-commerce:** Product search, product details, cart, and checkout workflows.
-- **Multiple Domains:** Designed to support additional applications and business workflows.
+Travel: flight search (Agoda)
 
-## Framework Highlights
-- Page Object Model (POM).
-- Reusable page methods and utilities.
-- Playwright auto-waiting and web-first assertions.
-- Screenshots, videos, and traces for debugging.
-- HTML execution reports.
-- Scalable multi-domain architecture.
-
-## Prerequisites
-- Node.js 20 or later recommended
-- npm
-- Internet access
-
-## Setup
-```bash
+AT01: the flight search form is available
+AT02: search flights from DEL (Delhi) to BOM (Mumbai) for tomorrow
+AT03: search flights from DEL to BOM for today
+Each search verifies the results page and the selected date
+Framework Highlights
+Page Object Model keeps locators separate from test intent (pages/FlightSearchPage.ts).
+Route test data is held in JSON (test-data/flights.json).
+Playwright auto-waiting and web-first assertions are used instead of fixed sleeps.
+Trace, screenshot and video are retained on failure, with an HTML report for every run.
+Browser console errors, failed requests and HTTP errors are logged during each test.
+Failed tests are retried once.
+Project Structure
+flight-automation/
+  pages/         Page objects
+  tests/         Test specs
+  test-data/     JSON test data
+  playwright.config.ts
+Prerequisites
+Node.js 20 or later
+npm
+Internet access
+Setup
+bash
 npm install
 npx playwright install chromium
-```
-
-## Run
-```bash
+Run
+bash
 npm test
-```
 
 Run with a visible browser:
-```bash
+
+bash
 npm run test:headed
-```
 
 Open the HTML report:
-```bash
+
+bash
 npm run report
-```
+Known Limitation
 
-## Roadmap
-- Expand automation coverage across multiple domains.
-- Add API automation.
-- Implement data-driven testing.
-- Add cross-browser execution.
-- Integrate Jenkins CI/CD.
-- Explore AI-assisted test automation.
+The tests run against a live public site, which can show promotional popups or bot-verification checks. The framework closes the offer popup when it appears; a bot-verification page is an environment limitation, not a product defect.
 
-## About
-This is my personal QA automation framework, built to demonstrate practical experience in designing and maintaining reusable, scalable automation solutions.
-
-**Focus:** Playwright | TypeScript | JavaScript | Automation Testing | API Testing | CI/CD
-
-## Scope
-The sample covers:
-- Flight search page availability
-- Presence and editability of departure/destination inputs
-- DEL (Delhi) to BOM (Mumbai) route entry
-- Selecting tomorrow's date and submitting a search
-
-## Important validation note
-Booking.com serves a dynamic, localized page and may show consent dialogs, experiments, or automated-traffic verification. The supplied public page can also block non-interactive inspection. Therefore, the selectors in `pages/FlightSearchPage.ts` are intentionally centralized and must be verified against the live browser DOM before submission. If the page uses different accessible names or date-picker markup, update only the Page Object locators/actions.
-
-Do not claim a passing execution until you have run the suite locally and reviewed the HTML report. A CAPTCHA/bot-verification response is an environment/access limitation, not a product defect.
-
-## Framework decisions
-- Page Object Model keeps UI locators separate from test intent.
-- Playwright auto-waiting and web-first assertions reduce fixed sleeps.
-- HTML report, screenshots, video, and trace are retained for diagnosis.
-- Jenkins can execute `npm ci && npx playwright install --with-deps chromium && npm test`.
-
-## Suggested next additions
-- Date-specific assertions for today/tomorrow based on the selected date shown in the results.
-- Negative tests for missing route/date and same origin/destination.
-- API contract checks if a documented flight-search endpoint is available.
-- Cross-browser projects for Firefox and WebKit after the core Chromium flow is stable.
+Roadmap
+E-commerce coverage: product search, product details, cart and checkout
+Negative tests: missing route or date, same origin and destination
+API automation
+Cross-browser execution (Firefox, WebKit)
+Jenkins CI/CD pipeline
