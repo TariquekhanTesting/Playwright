@@ -148,7 +148,7 @@ async verifySelectedDate(date: Date) {
     'true'
   );
 
-  console.log(`Verified tomorrow's date is selected: ${expectedDate}`);
+  console.log(`Verified selected date: ${expectedDate}`);
 }
 
 }
