@@ -33,7 +33,6 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         headless: !!process.env.CI,
-        viewport: null,
         permissions: [],
         launchOptions: {
           args: ['--start-maximized'],
