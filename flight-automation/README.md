@@ -20,7 +20,6 @@ It began as a technical assessment and is now my personal automation framework, 
 
 ## Framework Highlights
 - Page Object Model keeps locators separate from test intent (`pages/FlightSearchPage.ts`).
-- Route test data is held in JSON (`test-data/flights.json`).
 - Playwright auto-waiting and web-first assertions are used instead of fixed sleeps.
 - Trace, screenshot and video are retained on failure, with an HTML report for every run.
 - Browser console errors, failed requests and HTTP errors are logged during each test.
